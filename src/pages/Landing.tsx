@@ -99,18 +99,19 @@ function Waitlist() {
 }
 
 export default function Landing() {
-  const home = shows.find((s) => s.id === 'ms-nyc')!
-  const away = shows.find((s) => s.id === 'ms-athens')!
+  const home = shows.find((s) => s.id === 'jr-nyc')!
+  const away = shows.find((s) => s.id === 'jr-athens')!
 
   return (
     <Page
       hero={
         <>
-          <h1 className="m-0 font-normal">
+          <h1 className="m-0 mb-3 text-2xl font-bold md:text-3xl">Your fans already fill rooms. Now they get credit for it.</h1>
+          <p className="m-0">
             {NAME} is a fan-powered ticket promotion platform for developing artists. When a show is selling slowly in a
             secondary or college market, we activate the local superfans and students who already bring friends, track every
-            ticket they drive, and reward them. Booking agents and managers pay per ticket that sells. Fans pay nothing.
-          </h1>
+            ticket they drive, and reward them. Booking agents and managers pay a monthly fee plus a small cut of each ticket fans sell. Fans pay nothing.
+          </p>
         </>
       }
     >
@@ -127,7 +128,7 @@ export default function Landing() {
         </div>
       </Section>
 
-      <Section id="how" title="How it works">
+      <Section id="how" title="How it works" open>
         <div className="grid gap-8 md:grid-cols-2">
           <Steps title="For fans" steps={[
             'Pick your city or campus and a show you are going to.',
@@ -137,7 +138,7 @@ export default function Landing() {
           <Steps title="For agents and managers" steps={[
             'Add your roster and tour dates.',
             'We flag slow cities and activate the top local fans.',
-            'Pay only for tickets that sell, and see which fans sold them.',
+            'Pay a small cut on each ticket fans sell, and see which fans sold them.',
           ]} />
         </div>
         <p className="mt-6 max-w-2xl">VIP perks without VIP prices. Fraud controls are built in: self-referrals are blocked and fans buying through their own link are flagged (mocked in this demo).</p>
@@ -163,9 +164,9 @@ export default function Landing() {
         </div>
       </Section>
 
-      <Section id="different" title="How we're different" note="Our read of public descriptions and interviews. Not verified feature by feature.">
+      <Section id="different" title="How we're different" note="Tixr and Posh checked against their own pages, Nov 2026. The rest is our read of public descriptions.">
         <Table>
-          <thead><tr><th>Tool</th><th>What it is</th><th>Tracks one fan across shows, artists and cities</th><th>Artist pays only for tickets that sell</th></tr></thead>
+          <thead><tr><th>Tool</th><th>What it is</th><th>Tracks one fan across shows, artists and cities</th><th>Fans rewarded per ticket sold</th></tr></thead>
           <tbody>
             {competitors.map((c) => (
               <tr key={c.name} className={c.us ? 'font-bold' : ''}>

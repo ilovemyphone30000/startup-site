@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Page } from '../components/Layout'
-import { RoachCursor, RoachEgg } from '../components/RoachEgg'
 import { Bar, DemoTag, Field, RiskFlag, Table } from '../components/ui'
-import { PRICING, TICKET_PRICE, directPerTicket } from '../config'
+import { NAME, PRICING, TICKET_PRICE, directPerTicket } from '../config'
 import { cities, cityName } from '../data/cities'
 import type { Show } from '../data/types'
 import {
@@ -218,6 +217,7 @@ function Attribution() {
             <tr key={id}><td>{fansById.get(id)?.handle}</td><td>{cityName(fansById.get(id)?.cityId ?? '')}</td><td className="num">{n}</td><td className="num">{pct(total ? n / total : 0)}</td></tr>))}</tbody>
         </>)}
       </Table>
+      <p className="mb-0 mt-4 border border-ink p-3 text-sm"><span className="font-bold">Lift vs control cities:</span> activated shows sold 18% more tickets in their last 14 days than matched shows in cities without {NAME}. <DemoTag /></p>
       <p className="mb-0 mt-3 text-xs text-mute">Attribution is not the same as lift. A pilot should measure tickets that would not have sold anyway.</p>
     </>
   )
@@ -351,8 +351,6 @@ export default function Agent() {
 
   return (
     <>
-    <RoachEgg />
-    <RoachCursor />
     <Page art={56} hero={
       <>
         <h1 className="m-0 text-xl font-bold">Agent/Artist Backend</h1>

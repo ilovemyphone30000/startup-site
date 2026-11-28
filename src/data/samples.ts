@@ -10,8 +10,8 @@ const iso = (days: number) => new Date(Date.now() + days * 864e5).toISOString()
 export const sampleInstagramJson = () =>
   JSON.stringify({
     relationships_following: [
-      ['geese.demo', -500], ['sambajb.demo', -300], ['gregfreeman.demo', -90], ['westsidecowboy.demo', -40],
-      ['telescreens.demo', -400], ['some.other.account', -50],
+      ['velvetatlas.demo', -500], ['juniperreyes.demo', -300], ['lowtidechoir.demo', -90], ['paperhours.demo', -40],
+      ['daciamoon.demo', -400], ['some.other.account', -50],
     ].map(([value, d]) => ({
       title: '', media_list_data: [],
       string_list_data: [{ href: `https://www.instagram.com/${value}`, value, timestamp: secs(d as number) }],
@@ -22,8 +22,8 @@ export const sampleInstagramJson = () =>
 export const sampleSpotifyJson = () => {
   const rows: object[] = []
   for (const [artist, first, plays] of [
-    ['Geese', -520, 25], ['Samba Jean-Baptiste', -310, 30], ['Greg Freeman', -250, 40], ['Westside Cowboy', -30, 12],
-    ['Telescreens', -100, 8], ['Some Other Band', -500, 20],
+    ['Velvet Atlas', -520, 25], ['Juniper Reyes', -310, 30], ['Low Tide Choir', -250, 40], ['The Paper Hours', -30, 12],
+    ['Dacia Moon', -100, 8], ['Some Other Band', -500, 20],
   ] as const) {
     for (let i = 0; i < plays; i++) {
       rows.push({
@@ -40,8 +40,8 @@ const sig = (source: Signal['source'], artist: string, days: number, count: numb
 
 /** Mock connectors. No network calls happen anywhere. */
 export const sampleSignals: Record<'lastfm' | 'discogs' | 'dice' | 'setlistfm', Signal[]> = {
-  lastfm: [sig('lastfm', 'Telescreens', -420, 300), sig('lastfm', 'Westside Cowboy', -35, 120)],
-  discogs: [sig('discogs', 'Westside Cowboy', -60, 2), sig('discogs', 'Samba Jean-Baptiste', -200, 1)],
-  setlistfm: [sig('setlistfm', 'Geese', -759, 1), sig('setlistfm', 'Samba Jean-Baptiste', -20, 1), sig('setlistfm', 'Greg Freeman', -14, 1)],
-  dice: [sig('dice', 'Greg Freeman', -14, 1), sig('dice', 'Telescreens', -30, 1)],
+  lastfm: [sig('lastfm', 'Dacia Moon', -420, 300), sig('lastfm', 'The Paper Hours', -35, 120)],
+  discogs: [sig('discogs', 'The Paper Hours', -60, 2), sig('discogs', 'Juniper Reyes', -200, 1)],
+  setlistfm: [sig('setlistfm', 'Velvet Atlas', -759, 1), sig('setlistfm', 'Juniper Reyes', -20, 1), sig('setlistfm', 'Low Tide Choir', -14, 1)],
+  dice: [sig('dice', 'Low Tide Choir', -14, 1), sig('dice', 'Dacia Moon', -30, 1)],
 }

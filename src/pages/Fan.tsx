@@ -52,7 +52,7 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
       <h3 className="m-0 font-bold">{artist?.name ?? 'Unknown artist'}</h3>
       <p className="m-0 text-sm text-mute">{artist?.genre}</p>
       <p className="mb-2 mt-1">{show.venue}, {cityName(show.cityId)}<br />{fmtDate(show.date)} ({d === 0 ? 'today' : `in ${d} days`})</p>
-      <Bar value={left} max={show.capacity} label={`Tickets left: ${left} of ${show.capacity}`} />
+      <Bar value={show.capacity - left} max={show.capacity} label={`Tickets sold: ${show.capacity - left} of ${show.capacity}`} />
       <p className="mb-3 mt-1 text-sm">{left === 0 ? 'Sold out' : `${left} tickets left of ${show.capacity}`}</p>
       {mine > 0 && <p className="mb-3 mt-0 text-sm font-bold">You have driven {mine} ticket{mine === 1 ? '' : 's'} to this show.</p>}
 

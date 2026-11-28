@@ -2,7 +2,7 @@
 export const NAME = 'Plus 1'
 
 export const CLASS_FOOTER =
-  'NYU Entrepreneurship for the Music Industry, Fall 2026 class project. Team: Jonah, Daniel, Ronnie and Dylan.'
+  'NYU Entrepreneurship for the Music Industry, Fall 2026 class project. Team: Jonah, Daniel, Ronnie and Dylan. All artists, venues, fans and numbers on this site are fictional.'
 
 // Pricing from the channel deck. Assumes a $25 ticket.
 export const TICKET_PRICE = 25
@@ -42,6 +42,6 @@ export const RISK = {
 // Leaderboards and monthly numbers look at shows in this window (days from today).
 export const MONTH_WINDOW = { from: -30, to: 30 }
 
-export const STORE_KEY = 'demo.v1'
+export const STORE_KEY = 'demo.v2'
 // Remembers that the first-visit easter egg has played. Cleared by "Reset all demo data".
 export const EGG_ROACH_KEY = 'demo.egg.roach'
