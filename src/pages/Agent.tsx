@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { Page } from '../components/Layout'
-import { Bar, DemoTag, Field, RiskFlag, Table } from '../components/ui'
+import { DemoTag, Field, RiskFlag, Table } from '../components/ui'
 import { NAME, PRICING, TICKET_PRICE, directPerTicket } from '../config'
 import { cities, cityName } from '../data/cities'
 import type { Show } from '../data/types'
 import {
-  cityFans, getArtists, getFans, getReferrals, getShows, inWindow, isAtRisk, projectedLift, sellThrough, seatsLeft,
+  cityFans, getArtists, getFans, getReferrals, getShows, inWindow, isAtRisk, projectedLift, 
 } from '../lib/derive'
 import { daysUntil, fmtDate, money, pct, todayISO, uid } from '../lib/format'
 import { patchAgent, resetAll, useStore } from '../lib/store'
@@ -53,14 +53,13 @@ function ActivatePanel({ show, onClose }: { show: Show; onClose: () => void }) {
   const top = cityFans(s, show.cityId).slice(0, 5)
   const lift = projectedLift(show, top)
   const done = s.agent.activated[show.id]
-  const after = show.sold + lift
   return (
     <section aria-labelledby="act-h" className="mt-6 border-2 border-ink p-4">
       <div className="flex items-start justify-between gap-3">
         <h3 id="act-h" className="m-0 font-bold">Activate superfans in {cityName(show.cityId)}</h3>
         <button className="btn btn-sm" onClick={onClose}>Close</button>
       </div>
-      <p className="mb-3 mt-1 text-sm">{artById.get(show.artistId)?.name}, {show.venue}, {fmtDate(show.date)}. {seatsLeft(show)} seats left.</p>
+      <p className="mb-3 mt-1 text-sm">{artById.get(show.artistId)?.name}, {show.venue}, {fmtDate(show.date)}.</p>
       <Table>
         <thead><tr><th>Local fan</th><th className="num">Tickets driven, all shows</th><th className="num">Shows</th><th className="num">Avg per show</th></tr></thead>
         <tbody>
@@ -68,10 +67,7 @@ function ActivatePanel({ show, onClose }: { show: Show; onClose: () => void }) {
         </tbody>
       </Table>
       <div className="mt-4 grid max-w-xl gap-2">
-        <p className="m-0 text-sm">Sold now: {show.sold} of {show.capacity} ({pct(sellThrough(show))})</p>
-        <Bar value={show.sold} max={show.capacity} label="Sold now" />
-        <p className="m-0 text-sm">Projected lift: <strong>+{lift} tickets</strong>, to {after} ({pct(after / show.capacity)}) <DemoTag>Mock model</DemoTag></p>
-        <Bar value={after} max={show.capacity} label="Projected sold after activation" />
+        <p className="m-0 text-sm">Projected lift: <strong>+{lift} tickets</strong> <DemoTag>Mock model</DemoTag></p>
         <p className="m-0 text-xs text-mute">Mock model: the top five local fans repeat their average per-show result, capped at seats left.</p>
       </div>
       <div className="mt-4">
@@ -89,26 +85,24 @@ function Overview({ go }: { go: (id: string) => void }) {
   const { arts, shows, artById, monthReferred, s } = useAgentData()
   const upcoming = shows.filter((x) => daysUntil(x.date) >= 0)
   const risky = upcoming.filter(isAtRisk)
-  const sold = upcoming.reduce((a, x) => a + x.sold, 0)
-  const cap = upcoming.reduce((a, x) => a + x.capacity, 0)
   return (
     <>
       <div className="grid border-y border-ink sm:grid-cols-2 lg:grid-cols-5 lg:border-x [&>.cell:first-child]:border-l-0">
         <Tile label="Artists on roster" value={arts.length} />
         <Tile label="Upcoming dates" value={upcoming.length} />
-        <Tile label="Tickets sold, upcoming" value={sold.toLocaleString()} note={`${pct(cap ? sold / cap : 0)} of ${cap.toLocaleString()}`} />
-        <Tile label="At risk" value={risky.length} note="Low sell-through near show date" />
+        <Tile label="On track" value={upcoming.length - risky.length} note="Upcoming dates selling fine" />
+        <Tile label="Seeking promo" value={risky.length} note="Slow close to show date" />
         <Tile label="Fan-driven, last and next 30 days" value={monthReferred} />
       </div>
       <h3 className="mb-2 mt-6 font-bold">Needs attention</h3>
-      {risky.length === 0 ? <p className="m-0">Nothing at risk.</p> : (
+      {risky.length === 0 ? <p className="m-0">Nothing needs promo right now.</p> : (
         <Table>
-          <thead><tr><th>Artist</th><th>City</th><th>Date</th><th className="num">Sell-through</th><th /></tr></thead>
+          <thead><tr><th>Artist</th><th>City</th><th>Date</th><th>Status</th><th /></tr></thead>
           <tbody>
             {risky.map((x) => (
               <tr key={x.id}>
                 <td>{artById.get(x.artistId)?.name}</td><td>{cityName(x.cityId)}</td>
-                <td>{fmtDate(x.date)} ({daysUntil(x.date)}d)</td><td className="num">{pct(sellThrough(x))}</td>
+                <td>{fmtDate(x.date)} ({daysUntil(x.date)}d)</td><td><RiskFlag /></td>
                 <td className="text-right">
                   {s.agent.activated[x.id] !== undefined ? 'Activated' : <button className="btn btn-sm" onClick={() => go(x.id)}>Activate superfans</button>}
                 </td>
@@ -122,7 +116,7 @@ function Overview({ go }: { go: (id: string) => void }) {
 }
 
 function Dates({ sel, setSel }: { sel: string; setSel: (id: string) => void }) {
-  const { s, arts, artById, shows, showById } = useAgentData()
+  const { arts, artById, shows, showById } = useAgentData()
   const [artist, setArtist] = useState('all')
   const rows = shows.filter((x) => artist === 'all' || x.artistId === artist)
   const selected = showById.get(sel)
@@ -138,25 +132,15 @@ function Dates({ sel, setSel }: { sel: string; setSel: (id: string) => void }) {
       </div>
       <Table>
         <thead>
-          <tr><th>Artist</th><th>City</th><th>Date</th><th className="num">Days</th><th className="num">Capacity</th><th className="num">Sold</th><th>Sell-through</th><th>Status</th><th /></tr>
+          <tr><th>Artist</th><th>City</th><th>Date</th><th className="num">Days</th><th>Status</th><th /></tr>
         </thead>
         <tbody>
           {rows.map((x) => {
             const d = daysUntil(x.date)
-            const risk = isAtRisk(x)
             return (
               <tr key={x.id}>
                 <td>{artById.get(x.artistId)?.name}</td><td>{cityName(x.cityId)}<br /><span className="text-xs text-mute">{x.venue}</span></td>
-                <td>{fmtDate(x.date)}</td><td className="num">{d}</td><td className="num">{x.capacity}</td>
-                <td className="num">
-                  <input aria-label={`Tickets sold, ${artById.get(x.artistId)?.name} in ${cityName(x.cityId)}`} type="number" min={0} max={x.capacity}
-                    className="field !w-20 !px-1 !py-0.5 text-right" value={x.sold}
-                    onChange={(e) => {
-                      const v = Math.max(0, Math.min(x.capacity, Number(e.target.value) || 0))
-                      patchAgent((a) => ({ soldOverride: { ...a.soldOverride, [x.id]: Math.max(0, v - (s.fan.extra[x.id] ?? 0)) } }))
-                    }} />
-                </td>
-                <td className="min-w-28"><Bar value={x.sold} max={x.capacity} risk={risk} label={`Sell-through ${pct(sellThrough(x))}`} /><span className="text-xs">{pct(sellThrough(x))}</span></td>
+                <td>{fmtDate(x.date)}</td><td className="num">{d}</td>
                 <td><StatusCell show={x} /></td>
                 <td>{d >= 0 && <button className="btn btn-sm whitespace-nowrap" onClick={() => setSel(x.id)}>Activate superfans</button>}</td>
               </tr>
@@ -164,7 +148,7 @@ function Dates({ sel, setSel }: { sel: string; setSel: (id: string) => void }) {
           })}
         </tbody>
       </Table>
-      <p className="mb-0 mt-2 text-xs text-mute">Edit "Sold" to update a count. At risk means under {pct(0.6)} sold within 14 days, or under {pct(0.35)} within 30.</p>
+      <p className="mb-0 mt-2 text-xs text-mute">Seeking promo means a show is selling slowly close to its date. Ticket counts stay private.</p>
       {selected && <ActivatePanel show={selected} onClose={() => setSel('')} />}
     </>
   )
@@ -202,9 +186,9 @@ function Attribution() {
           ))}</tbody>
         </>)}
         {by === 'show' && (<>
-          <thead><tr><th>Show</th><th className="num">Sold</th><th className="num">Fan-driven</th><th className="num">Share</th></tr></thead>
-          <tbody>{sum((r) => r.showId).map(([id, n]) => { const sh = showById.get(id); return (
-            <tr key={id}><td>{label(id)}</td><td className="num">{sh?.sold}</td><td className="num">{n}</td><td className="num">{pct(sh?.sold ? n / sh.sold : 0)}</td></tr>) })}</tbody>
+          <thead><tr><th>Show</th><th className="num">Fan-driven</th></tr></thead>
+          <tbody>{sum((r) => r.showId).map(([id, n]) => { return (
+            <tr key={id}><td>{label(id)}</td><td className="num">{n}</td></tr>) })}</tbody>
         </>)}
         {by === 'city' && (<>
           <thead><tr><th>City</th><th className="num">Fan-driven tickets</th><th className="num">Share of all</th></tr></thead>

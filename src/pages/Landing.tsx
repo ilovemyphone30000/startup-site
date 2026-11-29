@@ -13,7 +13,7 @@ function SeatGrid({ sold, capacity, caption, label }: { sold: number; capacity: 
   const filled = Math.round((sold / capacity) * 100)
   return (
     <figure className="m-0">
-      <div role="img" aria-label={`${label}: ${sold} of ${capacity} tickets sold`} className="grid w-fit grid-cols-10 gap-[3px]">
+      <div role="img" aria-label={label} className="grid w-fit grid-cols-10 gap-[3px]">
         {Array.from({ length: 100 }, (_, i) => (
           <span key={i} className={`block h-3.5 w-3.5 border border-ink ${i < filled ? 'bg-ink' : ''}`} />
         ))}
@@ -99,8 +99,8 @@ function Waitlist() {
 }
 
 export default function Landing() {
-  const home = shows.find((s) => s.id === 'jr-nyc')!
-  const away = shows.find((s) => s.id === 'jr-athens')!
+  const home = shows.find((s) => s.id === 'eo-nyc')!
+  const away = shows.find((s) => s.id === 'eo-athens')!
 
   return (
     <Page
@@ -122,9 +122,9 @@ export default function Landing() {
       <Section id="problem" title="The problem" open>
         <div className="grid gap-8 md:grid-cols-2">
           <SeatGrid sold={home.sold} capacity={home.capacity} label="Home market show"
-            caption={`${cityName(home.cityId)}: sold out, ${home.sold} of ${home.capacity}`} />
+            caption={`Home market, ${cityName(home.cityId)}: sold out`} />
           <SeatGrid sold={away.sold} capacity={away.capacity} label="Secondary market show"
-            caption={`${cityName(away.cityId)}: ${away.sold} of ${away.capacity} sold, ${daysUntil(away.date)} days out`} />
+            caption={`Secondary market, ${cityName(away.cityId)}: seeking promo, ${daysUntil(away.date)} days out`} />
         </div>
       </Section>
 

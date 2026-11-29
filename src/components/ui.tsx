@@ -5,8 +5,17 @@ export const DemoTag = ({ children = 'Demo data' }: { children?: ReactNode }) =>
 )
 
 export const RiskFlag = () => (
-  <span className="inline-block bg-risk px-1.5 text-xs font-bold uppercase tracking-wide text-paper">At risk</span>
+  <span className="inline-flex items-center gap-1.5 bg-risk px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-paper">
+    <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-paper" />Seeking promo
+  </span>
 )
+
+/** Public show status. Never shows ticket counts. */
+export const PromoStatus = ({ seeking, soldOut }: { seeking: boolean; soldOut: boolean }) =>
+  seeking ? <RiskFlag />
+  : <span className="inline-flex items-center gap-1.5 border border-ink px-2 py-0.5 text-xs uppercase tracking-wide">
+      <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-ink" />{soldOut ? 'Sold out' : 'On sale'}
+    </span>
 
 export function Bar({ value, max, label, risk }: { value: number; max: number; label: string; risk?: boolean }) {
   const w = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0

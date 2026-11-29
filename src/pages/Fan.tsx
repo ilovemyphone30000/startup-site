@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Page } from '../components/Layout'
-import { Bar, DemoTag, Field, Table } from '../components/ui'
+import { Bar, DemoTag, Field, PromoStatus, Table } from '../components/ui'
 import { QR } from '../components/QR'
 import { NAME, REF_HOST, SCORE_WEIGHTS, TORCH_MIN_SCORE } from '../config'
 import { LADDER } from '../data/rewards'
@@ -8,7 +8,7 @@ import { cityName, fanCities } from '../data/cities'
 import { sampleInstagramJson, sampleSignals, sampleSpotifyJson } from '../data/samples'
 import type { Artist, Show, SourceId } from '../data/types'
 import { copyText } from '../lib/clipboard'
-import { dayOneDetails, fanStats, getArtists, getShows, leaderboard, matchArtist, myShowTickets, seatsLeft, tierFor, YOU } from '../lib/derive'
+import { dayOneDetails, fanStats, getArtists, getShows, isAtRisk, leaderboard, matchArtist, myShowTickets, seatsLeft, tierFor, YOU } from '../lib/derive'
 import { daysUntil, fmtDate, fmtDateLong, norm, slug, uid } from '../lib/format'
 import { mergeSignals, parseInstagram, parseSpotify } from '../lib/importers'
 import { getState, patchFan, resetAll, useStore } from '../lib/store'
@@ -30,7 +30,7 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
   const link = `https://${REF_HOST}/${show.id}/${slug(handle)}`
   const left = seatsLeft(show)
   const d = daysUntil(show.date)
-  const text = `${artist?.name ?? 'This band'} at ${show.venue}, ${cityName(show.cityId)}, ${fmtDate(show.date)}. ${left} tickets left. I'm going. Come with me: ${link}`
+  const text = `${artist?.name ?? 'This band'} at ${show.venue}, ${cityName(show.cityId)}, ${fmtDate(show.date)}. I'm going. Come with me: ${link}`
   const copy = async (what: string, t: string) =>
     notify((await copyText(t)) ? `${what} copied.` : 'Could not copy. Select the text and copy it by hand.')
 
@@ -52,8 +52,7 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
       <h3 className="m-0 font-bold">{artist?.name ?? 'Unknown artist'}</h3>
       <p className="m-0 text-sm text-mute">{artist?.genre}</p>
       <p className="mb-2 mt-1">{show.venue}, {cityName(show.cityId)}<br />{fmtDate(show.date)} ({d === 0 ? 'today' : `in ${d} days`})</p>
-      <Bar value={show.capacity - left} max={show.capacity} label={`Tickets sold: ${show.capacity - left} of ${show.capacity}`} />
-      <p className="mb-3 mt-1 text-sm">{left === 0 ? 'Sold out' : `${left} tickets left of ${show.capacity}`}</p>
+      <p className="mb-3 mt-0"><PromoStatus seeking={isAtRisk(show)} soldOut={left === 0} /></p>
       {mine > 0 && <p className="mb-3 mt-0 text-sm font-bold">You have driven {mine} ticket{mine === 1 ? '' : 's'} to this show.</p>}
 
       <label className="label" htmlFor={`link-${show.id}`}>Your link</label>

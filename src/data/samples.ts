@@ -2,7 +2,7 @@ import type { Signal } from './types'
 import { addDays } from '../lib/format'
 
 // Sample "exports" for the Sources tab. They mimic the real file formats so the same
-// parsers run on them. Artists are the fictional demo artists.
+// parsers run on them. Listening data is made up.
 const secs = (days: number) => Math.floor((Date.now() + days * 864e5) / 1000)
 const iso = (days: number) => new Date(Date.now() + days * 864e5).toISOString()
 
@@ -10,8 +10,8 @@ const iso = (days: number) => new Date(Date.now() + days * 864e5).toISOString()
 export const sampleInstagramJson = () =>
   JSON.stringify({
     relationships_following: [
-      ['velvetatlas.demo', -500], ['juniperreyes.demo', -300], ['lowtidechoir.demo', -90], ['paperhours.demo', -40],
-      ['daciamoon.demo', -400], ['some.other.account', -50],
+      ['emmaogier.demo', -300], ['mjlenderman.demo', -90], ['nudey.demo', -40],
+      ['geese.demo', -400], ['some.other.account', -50],
     ].map(([value, d]) => ({
       title: '', media_list_data: [],
       string_list_data: [{ href: `https://www.instagram.com/${value}`, value, timestamp: secs(d as number) }],
@@ -22,8 +22,8 @@ export const sampleInstagramJson = () =>
 export const sampleSpotifyJson = () => {
   const rows: object[] = []
   for (const [artist, first, plays] of [
-    ['Velvet Atlas', -520, 25], ['Juniper Reyes', -310, 30], ['Low Tide Choir', -250, 40], ['The Paper Hours', -30, 12],
-    ['Dacia Moon', -100, 8], ['Some Other Band', -500, 20],
+    ['Emma Ogier', -310, 30], ['MJ Lenderman', -250, 40], ['Nudey', -30, 12],
+    ['Geese', -100, 8], ['Some Other Band', -500, 20],
   ] as const) {
     for (let i = 0; i < plays; i++) {
       rows.push({
@@ -40,8 +40,8 @@ const sig = (source: Signal['source'], artist: string, days: number, count: numb
 
 /** Mock connectors. No network calls happen anywhere. */
 export const sampleSignals: Record<'lastfm' | 'discogs' | 'dice' | 'setlistfm', Signal[]> = {
-  lastfm: [sig('lastfm', 'Dacia Moon', -420, 300), sig('lastfm', 'The Paper Hours', -35, 120)],
-  discogs: [sig('discogs', 'The Paper Hours', -60, 2), sig('discogs', 'Juniper Reyes', -200, 1)],
-  setlistfm: [sig('setlistfm', 'Velvet Atlas', -759, 1), sig('setlistfm', 'Juniper Reyes', -20, 1), sig('setlistfm', 'Low Tide Choir', -14, 1)],
-  dice: [sig('dice', 'Low Tide Choir', -14, 1), sig('dice', 'Dacia Moon', -30, 1)],
+  lastfm: [sig('lastfm', 'Geese', -420, 300), sig('lastfm', 'Nudey', -35, 120)],
+  discogs: [sig('discogs', 'Nudey', -60, 2), sig('discogs', 'Emma Ogier', -200, 1)],
+  setlistfm: [sig('setlistfm', 'Geese', -759, 1), sig('setlistfm', 'Emma Ogier', -20, 1), sig('setlistfm', 'MJ Lenderman', -14, 1)],
+  dice: [sig('dice', 'MJ Lenderman', -14, 1), sig('dice', 'Geese', -30, 1)],
 }

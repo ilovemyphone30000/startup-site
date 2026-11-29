@@ -15,20 +15,20 @@ export const fans: Fan[] = Object.entries(byCity).flatMap(([cityId, handles]) =>
     id: `f-${cityId}-${i}`,
     handle,
     cityId,
-    dayOneArtistIds: i === 0 ? ['juniper-reyes'] : i === 3 ? ['the-paper-hours'] : [],
+    dayOneArtistIds: i === 0 ? ['emma-ogier'] : i === 3 ? ['nudey'] : [],
   })),
 )
 
 /** The demo user starts with three shows already logged (183 points of history lives here). */
 export const SEED_LOGGED: LoggedShow[] = [
-  { id: 'seed-1', showId: 'jr-athens-p', artistLabel: '', cityLabel: '', friends: 4, via: 3 },
-  { id: 'seed-2', showId: 'jr-columbus-p', artistLabel: '', cityLabel: '', friends: 3, via: 2 },
-  { id: 'seed-3', showId: 'lt-austin-p', artistLabel: '', cityLabel: '', friends: 2, via: 2 },
+  { id: 'seed-1', showId: 'eo-athens-p', artistLabel: '', cityLabel: '', friends: 4, via: 3 },
+  { id: 'seed-2', showId: 'eo-columbus-p', artistLabel: '', cityLabel: '', friends: 3, via: 2 },
+  { id: 'seed-3', showId: 'mj-austin-p', artistLabel: '', cityLabel: '', friends: 2, via: 2 },
 ]
 /** Day one badges the demo user starts with, from platform data. */
-export const SEED_DAY_ONE = ['juniper-reyes', 'velvet-atlas']
+export const SEED_DAY_ONE = ['emma-ogier', 'geese']
 /** Sample dates for the demo Day one badges: when the fan first followed, and first went to a show. */
 export const SEED_DAY_ONE_DETAILS: Record<string, { followed: string; firstShow: string }> = {
-  'juniper-reyes': { followed: '2025-01-09', firstShow: '2025-03-22' },
+  'emma-ogier': { followed: '2025-01-09', firstShow: '2025-03-22' },
   geese: { followed: '2024-08-03', firstShow: '2024-10-19' },
 }
