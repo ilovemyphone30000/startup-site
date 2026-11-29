@@ -2,7 +2,7 @@
 export const NAME = 'Plus 1'
 
 export const CLASS_FOOTER =
-  'NYU Entrepreneurship for the Music Industry, Fall 2026 class project. Team: Jonah, Daniel, Ronnie and Dylan. Artist and venue names are real examples. Every date, sale, fan and number on this site is made up.'
+  'NYU Entrepreneurship for the Music Industry, Fall 2026 class project. Team: Jonah, Daniel, Ronnie and Dylan.'
 
 // Pricing from the channel deck. Assumes a $25 ticket.
 export const TICKET_PRICE = 25
