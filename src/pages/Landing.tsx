@@ -110,7 +110,7 @@ export default function Landing() {
           <p className="m-0">
             {NAME} is a fan-powered ticket promotion platform for developing artists. When a show is selling slowly in a
             secondary or college market, we activate the local superfans and students who already bring friends, track every
-            ticket they drive, and reward them. Booking agents and managers pay a monthly fee plus a small cut of each ticket fans sell. Fans pay nothing.
+            ticket they drive, and reward them. Promoters pay a small fee for each extra ticket fans sell, and agents approve the reward tickets. Fans pay nothing.
           </p>
         </>
       }
@@ -138,7 +138,7 @@ export default function Landing() {
           <Steps title="For agents and managers" steps={[
             'Add your roster and tour dates.',
             'We flag slow cities and activate the top local fans.',
-            'Pay a small cut on each ticket fans sell, and see which fans sold them.',
+            'Approve reward tickets, and see which fans sold them.',
           ]} />
         </div>
         <p className="mt-6 max-w-2xl">VIP perks without VIP prices. Fraud controls are built in: self-referrals are blocked and fans buying through their own link are flagged (mocked in this demo).</p>

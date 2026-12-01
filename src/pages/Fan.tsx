@@ -26,7 +26,6 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
   show: Show; artist: Artist | undefined; handle: string; mine: number
   notify: (m: string) => void; onBuy: (id: string) => void
 }) {
-  const [qr, setQr] = useState(false)
   const link = `https://${REF_HOST}/${show.id}/${slug(handle)}`
   const left = seatsLeft(show)
   const d = daysUntil(show.date)
@@ -34,18 +33,9 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
   const copy = async (what: string, t: string) =>
     notify((await copyText(t)) ? `${what} copied.` : 'Could not copy. Select the text and copy it by hand.')
 
-  // Open the phone's share sheet where it exists, otherwise copy the message.
-  const share = async () => {
-    try {
-      if (typeof navigator.share === 'function') {
-        await navigator.share({ text })
-        return notify('Shared.')
-      }
-    } catch (e) {
-      if ((e as DOMException)?.name === 'AbortError') return
-    }
-    copy('Message', text)
-  }
+  // Instagram has no web share link, so copy the message for a story or DM. Opening the app is mocked.
+  const shareIg = async () =>
+    notify((await copyText(text)) ? 'Copied. Paste it into your Instagram story or DM (mocked).' : 'Could not copy. Select the text and copy it by hand.')
 
   return (
     <article className="border-b border-ink px-4 py-4" aria-label={`${artist?.name} in ${cityName(show.cityId)}`}>
@@ -58,23 +48,20 @@ function ShowCard({ show, artist, handle, mine, notify, onBuy }: {
       <label className="label" htmlFor={`link-${show.id}`}>Your link</label>
       <div className="flex gap-2">
         <input id={`link-${show.id}`} readOnly className="field min-w-0 flex-1 text-sm" value={link} onFocus={(e) => e.currentTarget.select()} />
-        <button className="btn btn-sm" onClick={() => copy('Link', link)}>Copy</button>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button className="btn btn-solid btn-sm" onClick={share}>Share</button>
-        <button className="btn btn-sm" aria-pressed={qr} onClick={() => setQr(!qr)}>{qr ? 'Hide QR' : 'Show QR'}</button>
+        <button className="btn btn-solid btn-sm" onClick={() => copy('Link', link)}>Copy link</button>
+        <button className="btn btn-sm inline-flex items-center gap-1.5" onClick={shareIg}>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+          Share to Instagram
+        </button>
       </div>
-      {qr && <div className="mt-3"><QR text={link} label={`QR code for your link to ${artist?.name} in ${cityName(show.cityId)}`} /></div>}
 
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer">Demo controls</summary>
         <div className="mt-2 flex flex-wrap gap-2">
           <button className="btn btn-sm" disabled={left === 0} onClick={() => onBuy(show.id)}>A friend buys through my link</button>
-          <button className="btn btn-sm" onClick={() => notify('Blocked: self-referral. No credit and no charge. Flagged for review (mocked).')}>
-            I buy through my own link
-          </button>
         </div>
-        <p className="mb-0 mt-2 text-mute">Fraud prevention is mocked: self-referrals are blocked and fans buying through their own link are flagged.</p>
       </details>
     </article>
   )
@@ -577,8 +564,8 @@ export default function Fan() {
         <h1 className="m-0 text-xl font-bold">Fan app demo</h1>
       </>
     }>
-      <div className="fan-view mx-auto grid max-w-5xl gap-5 px-4 py-5 lg:grid-cols-[minmax(0,42rem)_17rem] lg:items-start lg:justify-center">
-        <div className="grid min-w-0 gap-5">
+      <div className="fan-view mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-5 px-4 py-5 lg:grid-cols-[minmax(0,42rem)_17rem] lg:items-start lg:justify-center">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
         <section aria-label="Your Fan Score" className="border-2 border-ink bg-accent px-4 py-4">
           <p className="m-0 text-sm">Fan Score</p>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
