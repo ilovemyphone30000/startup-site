@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { CLASS_FOOTER, NAME } from '../config'
 import { Engraving } from './Engraving'
 
+const HOME = import.meta.env.BASE_URL
 const LINKS = [
-  ['/', 'Home', true],
   ['/fan', 'Fan app demo', false],
   ['/agent', 'Agent/Artist Backend', false],
   ['/partner', 'Partner view', false],
@@ -23,6 +23,7 @@ export function SiteHeader({ children, art = 96 }: { children: ReactNode; art?: 
         <div className="flex items-start justify-between gap-4 md:justify-end">
           <nav aria-label="Main" className="font-sans text-lg leading-snug md:text-right">
             <ul className="m-0 list-none p-0">
+              <li><a href={HOME} className="hover:underline">Home</a></li>
               {LINKS.map(([to, label, end]) => (
                 <li key={to}>
                   <NavLink to={to} end={end} className={({ isActive }) => `hover:underline ${isActive ? 'underline underline-offset-4' : ''}`}>
@@ -32,9 +33,9 @@ export function SiteHeader({ children, art = 96 }: { children: ReactNode; art?: 
               ))}
             </ul>
           </nav>
-          <Link to="/" aria-label={`${NAME} home`} className="font-display text-6xl uppercase leading-[0.9] no-underline md:text-8xl">
+          <a href={HOME} aria-label={`${NAME} home`} className="font-display text-6xl uppercase leading-[0.9] no-underline md:text-8xl">
             {NAME}
-          </Link>
+          </a>
         </div>
       </div>
     </header>

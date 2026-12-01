@@ -7,4 +7,10 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
+  // index.html is the static home page in public/ (built with the taste kit in public/assets).
+  // The React demo (fan app, agent backend, partner view) lives at app.html.
+  build: {
+    assetsDir: '_app',
+    rollupOptions: { input: 'app.html' },
+  },
 })

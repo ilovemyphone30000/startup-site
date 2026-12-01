@@ -6,10 +6,10 @@ A static site with two parts, built to look real for a class presentation and to
 
 | Route | What it is |
 |---|---|
-| `#/` | Landing page: problem, how it works, pricing, comparison, waitlist |
-| `#/fan` | **Consumer fan site** (mobile first): shows feed, referral links and QR, **Fan Score**, data entry, Sources, rewards ladder, leaderboard, pass the torch |
-| `#/agent` | **Agent/Artist Backend** (B2B, desktop first): overview, tour dates, attribution, cost, data entry |
-| `#/partner` | Reseller view: the $1.00 vs $1.25 split |
+| `index.html` | Home page: a static page in `public/index.html`, built on the taste-skill kit in `public/assets` (do not edit those kit files). Old `/#/...` links forward to `app.html` |
+| `app.html#/fan` | **Consumer fan site** (mobile first): shows feed, referral links and QR, **Fan Score**, data entry, Sources, rewards ladder, leaderboard, pass the torch |
+| `app.html#/agent` | **Agent/Artist Backend** (B2B, desktop first): overview, tour dates, attribution, cost, data entry |
+| `app.html#/partner` | Reseller view: the $1.00 vs $1.25 split |
 
 Fan and agent sides share one small localStorage store, so a friend purchase in the fan app shows up in the agent attribution table, and a tour date an agent enters shows up in the fan feed.
 
